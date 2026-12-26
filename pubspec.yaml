@@ -5,19 +5,20 @@ repository: https://github.com/gabrielginter/video_thumb_getter
 publish_to: none
 
 environment:
-  sdk: '>=3.3.4 <4.0.0'
-  flutter: ">=3.19.6"
+  sdk: '>=3.14.0 <4.0.0'
+  flutter: ">=3.50.0"
 
 dependencies:
+  cross_file_web: ^1.1.1
   flutter:
     sdk: flutter
-  cross_file: ^0.3.4+1
+  cross_file: ^0.4.1
   flutter_web_plugins:
     sdk: flutter
   plugin_platform_interface: ^2.1.8
     # git: https://github.com/kumsumit/plugin_platform_interface.git
   http: ^1.2.1
-  web: ^0.5.1
+  web: ^1.1.1
 
 dev_dependencies:
   flutter_test:

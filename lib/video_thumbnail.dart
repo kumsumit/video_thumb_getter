@@ -14,7 +14,8 @@ import 'package:flutter/services.dart';
 import '../src/image_format.dart';
 import '../src/video_thumbnail_platform.dart';
 
-export 'package:cross_file/cross_file.dart' show XFile;
+export 'package:cross_file/cross_file.dart'
+    show FileSystemXFile, ScopedStorageXFile, XFile;
 
 class VideoThumbnail {
   /// Generates a thumbnail file under specified thumbnail folder or given full path and name which matches expected ext.

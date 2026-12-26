@@ -384,7 +384,7 @@ class _DemoHomeState extends State<DemoHome> {
               final video =
                   await ImagePicker().pickVideo(source: ImageSource.camera);
               setState(() {
-                _video.text = video?.path ?? '';
+                _video.text = video is FileSystemXFile ? video.path : video?.uri ?? '';
               });
             },
             tooltip: 'Capture a video',
@@ -398,7 +398,7 @@ class _DemoHomeState extends State<DemoHome> {
               final video =
                   await ImagePicker().pickVideo(source: ImageSource.gallery);
               setState(() {
-                _video.text = video?.path ?? '';
+                _video.text = video is FileSystemXFile ? video.path : video?.uri ?? '';
               });
             },
             tooltip: 'Pick a video',

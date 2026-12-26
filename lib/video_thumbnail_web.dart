@@ -1,3 +1,4 @@
+import 'package:cross_file_web/cross_file_web.dart';
 import 'dart:async';
 import 'dart:js_interop';
 import 'dart:math' as math;
@@ -64,7 +65,9 @@ class VideoThumbnailWeb extends VideoThumbnailPlatform {
       quality: quality,
     );
 
-    return XFile(web.URL.createObjectURL(blob), mimeType: blob.type);
+    return ScopedStorageXFile.fromCreationParams(
+      WebScopedStorageXFileCreationParams.fromBlob(blob),
+    );
   }
 
   @override
@@ -86,10 +89,11 @@ class VideoThumbnailWeb extends VideoThumbnailPlatform {
       timeMs: timeMs,
       quality: quality,
     );
-    final path = web.URL.createObjectURL(blob);
-    final file = XFile(path, mimeType: blob.type);
+    final file = ScopedStorageXFile.fromCreationParams(
+      WebScopedStorageXFileCreationParams.fromBlob(blob),
+    );
     final bytes = await file.readAsBytes();
-    web.URL.revokeObjectURL(path);
+    await file.dispose();
 
     return bytes;
   }

@@ -32,7 +32,7 @@ class MethodChannelVideoThumbnail extends VideoThumbnailPlatform {
     };
 
     final path = await methodChannel.invokeMethod<String>('file', reqMap);
-    return XFile(path!);
+    return FileSystemXFile(path!);
   }
 
   @override
